@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration - EduPortal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .form-steps {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            background: #f3f4f6;
+            color: #6b7280;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .step.active {
+            background: #4f46e5;
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .step.completed {
+            background: #10b981;
+            color: white;
+        }
+        
+        .step-number {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        
+        .form-step {
+            display: none;
+        }
+        
+        .form-step.active {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .form-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            gap: 1rem;
+        }
+        
+        .interest-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .interest-card {
+            padding: 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            background: white;
+        }
+        
+        .interest-card:hover {
+            border-color: #4f46e5;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.15);
+        }
+        
+        .interest-card.selected {
+            border-color: #4f46e5;
+            background: #f0f0ff;
+        }
+        
+        .interest-card input[type="checkbox"] {
+            display: none;
+        }
+        
+        .interest-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: #e5e7eb;
+            border-radius: 2px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4f46e5, #7c3aed);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+        
+        @media (max-width: 767px) {
+            .form-navigation {
+                flex-direction: column;
+            }
+            
+            .form-steps {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .step {
+                justify-content: center;
+            }
+            
+            .interest-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">
+                <span>📚</span>
+                EduPortal
+            </a>
+            
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="registration.html" class="active">Register</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Join EduPortal Today</h1>
+                    <p>Start your learning journey with our comprehensive registration process. Create your account and unlock access to world-class education.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Registration Form Section -->
+        <section class="section">
+            <div class="container">
+                <div style="max-width: 800px; margin: 0 auto;">
+                    <!-- Progress Bar -->
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill" style="width: 25%;"></div>
+                    </div>
+                    
+                    <!-- Step Indicators -->
+                    <div class="form-steps">
+                        <div class="step active" data-step="1">
+                            <span class="step-number">1</span>
+                            <span>Personal Info</span>
+                        </div>
+                        <div class="step" data-step="2">
+                            <span class="step-number">2</span>
+                            <span>Academic Details</span>
+                        </div>
+                        <div class="step" data-step="3">
+                            <span class="step-number">3</span>
+                            <span>Interests</span>
+                        </div>
+                        <div class="step" data-step="4">
+                            <span class="step-number">4</span>
+                            <span>Confirmation</span>
+                        </div>
+                    </div>
+
+                    <!-- Registration Form -->
+                    <div class="card">
+                        <form id="registrationForm" novalidate>
+                            <!-- Step 1: Personal Information -->
+                            <div class="form-step active" id="step1">
+                                <h3 style="margin-bottom: 1.5rem; color: #7d9352;">Personal Information</h3>
+                                
+                                <div class="grid grid-2">
+                                    <div class="form-group">
+                                        <label for="firstName">First Name *</label>
+                                        <input type="text" id="firstName" name="firstName" class="form-control" required>
+                                        <div class="error-message" style="color: #ef4444; font-size: 0.875rem; margin-top: 0.25rem;"></div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="lastName">Last Name *</label>
+                                        <input type="text" id="lastName" name="lastName" class="form-control" required>
+                                        <div class="error-message" style="color: #ef4444; font-size: 0.875rem; margin-top: 0.25rem;"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="email">Email Address *</label>
+                                    <input type="email" id="email" name="email" class="form-control" required>
+                                    <div class="error-message" style="color: #ef4444; font-size: 0.875rem; margin-top: 0.25rem;"></div>
+                                </div>
+                                
+                                <div class="grid grid-2">
+                                    <div class="form-group">
+                                        <label for="phone">Phone Number *</label>
+                                        <input type="tel" id="phone" name="phone" class="form-control" required>
+                                        <div class="error-message" style="color: #ef4444; font-size: 0.875rem; margin-top: 0.25rem;"></div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="dateOfBirth">Date of Birth *</label>
+                                        <input type="date" id="dateOfBirth" name="dateOfBirth" class="form-control" required>
+                                        <div class="error-message" style="color: #ef4444; font-size: 0.875rem; margin-top: 0.25rem;"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="address">Address</label>
+                                    <textarea id="address" name="address" class="form-control" rows="3" placeholder="Enter your full address"></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Step 2: Academic Details -->
+                            <div class="form-step" id="step2">
+                                <h3 style="margin-bottom: 1.5rem; color: #1e40af;">Academic Details</h3>
+                                
+                                <div class="grid grid-2">
+                                    <div class="form-group">
+                                        <label for="education">Highest Education *</label>
+                                        <select id="education" name="education" class="form-control" required>
+                                            <option value="">Select Education Level</option>
+                                            <option value="high-school">High School</option>
+                                            <option value="diploma">Diploma</option>
+                                            <option value="bachelors">Bachelor's Degree</option>
+                                            <option value="masters">Master's Degree</option>
+                                            <option value="phd">PhD</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                        <div class="error-message" style="color: #ef4444; font-size: 0.875rem; margin-top: 0.25rem;"></div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="field">Field of Study</label>
+                                        <input type="text" id="field" name="field" class="form-control" placeholder="e.g., Computer Science, Business">
+                                    </div>
+                                </div>
+                                
+                                <div class="grid grid-2">
+                                    <div class="form-group">
+                                        <label for="institution">Institution/University</label>
+                                        <input type="text" id="institution" name="institution" class="form-control" placeholder="Name of your institution">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="graduationYear">Graduation Year</label>
+                                        <select id="graduationYear" name="graduationYear" class="form-control">
+                                            <option value="">Select Year</option>
+                                            <script>
+                                                const currentYear = new Date().getFullYear();
+                                                for (let year = currentYear; year >= currentYear - 50; year--) {
+                                                    document.write(`<option value="${year}">${year}</option>`);
+                                                }
+                                            </script>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="grid grid-2">
+                                    <div class="form-group">
+                                        <label for="experience">Work Experience *</label>
+                                        <select id="experience" name="experience" class="form-control" required>
+                                            <option value="">Select Experience Level</option>
+                                            <option value="fresher">Fresher (0-1 years)</option>
+                                            <option value="junior">Junior (1-3 years)</option>
+                                            <option value="mid">Mid-level (3-5 years)</option>
+                                            <option value="senior">Senior (5-10 years)</option>
+                                            <option value="expert">Expert (10+ years)</option>
+                                        </select>
+                                        <div class="error-message" style="color: #ef4444; font-size: 0.875rem; margin-top: 0.25rem;"></div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="currentRole">Current Role/Position</label>
+                                        <input type="text" id="currentRole" name="currentRole" class="form-control" placeholder="e.g., Software Developer, Student">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Step 3: Learning Interests -->
+                            <div class="form-step" id="step3">
+                                <h3 style="margin-bottom: 1.5rem; color: #1e40af;">Learning Interests</h3>
+                                <p style="color: #6b7280; margin-bottom: 1.5rem;">Select the areas you're interested in learning (choose multiple):</p>
+                                
+                                <div class="interest-grid">
+                                    <label class="interest-card">
+                                        <input type="checkbox" name="interests" value="web-development">
+                                        <div class="interest-icon">💻</div>
+                                        <h4>Web Development</h4>
+                                        <p style="font-size: 0.875rem; color: #6b7280; margin: 0;">HTML, CSS, JavaScript, React</p>
+                                    </label>
+                                    
+                                    <label class="interest-card">
+                                        <input type="checkbox" name="interests" value="data-science">
+                                        <div class="interest-icon">📊</div>
+                                        <h4>Data Science</h4>
+                                        <p style="font-size: 0.875rem; color: #6b7280; margin: 0;">Python, Statistics, ML</p>
+                                    </label>
+                                    
+                                    <label class="interest-card">
+                                        <input type="checkbox" name="interests" value="mobile-development">
+                                        <div class="interest-icon">📱</div>
+                                        <h4>Mobile Development</h4>
+                                        <p style="font-size: 0.875rem; color: #6b7280; margin: 0;">iOS, Android, React Native</p>
+                                    </label>
+                                    
+                                    <label class="interest-card">
+                                        <input type="checkbox" name="interests" value="cybersecurity">
+                                        <div class="interest-icon">🛡️</div>
+                                        <h4>Cybersecurity</h4>
+                                        <p style="font-size: 0.875rem; color: #6b7280; margin: 0;">Security, Ethical Hacking</p>
+                                    </label>
+                                    
+                                    <label class="interest-card">
+                                        <input type="checkbox" name="interests" value="cloud-computing">
+                                        <div class="interest-icon">☁️</div>
+                                        <h4>Cloud Computing</h4>
+                                        <p style="font-size: 0.875rem; color: #6b7280; margin: 0;">AWS, Azure, DevOps</p>
+                                    </label>
+                                    
+                                    <label class="interest-card">
+                                        <input type="checkbox" name="interests" value="ai-ml">
+                                        <div class="interest-icon">🤖</div>
+                                        <h4>AI & Machine Learning</h4>
+                                        <p style="font-size: 0.875rem; color: #6b7280; margin: 0;">Deep Learning, Neural Networks</p>
+                                    </label>
+                                    
+                                    <label class="interest-card">
+                                        <input type="checkbox" name="interests" value="business">
+                                        <div class="interest-icon">💼</div>
+                                        <h4>Business & Management</h4>
+                                        <p style="font-size: 0.875rem; color: #6b7280; margin: 0;">Leadership, Strategy</p>
+                                    </label>
+                                    
+                                    <label class="interest-card">
+                                        <input type="checkbox" name="interests" value="design">
+                                        <div class="interest-icon">🎨</div>
+                                        <h4>Design</h4>
+                                        <p style="font-size: 0.875rem; color: #6b7280; margin: 0;">UI/UX, Graphic Design</p>
+                                    </label>
+                                </div>
+                                
+                                <div class="form-group" style="margin-top: 2rem;">
+                                    <label for="goals">Learning Goals</label>
+                                    <textarea id="goals" name="goals" class="form-control" rows="4" placeholder="Tell us about your learning objectives and career goals..."></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Step 4: Confirmation -->
+                            <div class="form-step" id="step4">
+                                <h3 style="margin-bottom: 1.5rem; color: #1e40af;">Confirm Your Registration</h3>
+                                
+                                <div class="card" style="background: #f8fafc; border: 1px solid #e2e8f0;">
+                                    <h4 style="color: #374151; margin-bottom: 1rem;">Review Your Information</h4>
+                                    <div id="reviewContent" style="color: #4b5563; line-height: 1.6;">
+                                        <!-- Content will be populated by JavaScript -->
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group" style="margin-top: 1.5rem;">
+                                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                        <input type="checkbox" id="terms" name="terms" required style="margin: 0;">
+                                        <span>I agree to the <a href="#" style="color: #4f46e5; text-decoration: underline;">Terms of Service</a> and <a href="#" style="color: #4f46e5; text-decoration: underline;">Privacy Policy</a> *</span>
+                                    </label>
+                                    <div class="error-message" style="color: #ef4444; font-size: 0.875rem; margin-top: 0.25rem;"></div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                        <input type="checkbox" id="newsletter" name="newsletter" style="margin: 0;">
+                                        <span>Subscribe to our newsletter for updates and new course announcements</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Form Navigation -->
+                            <div class="form-navigation">
+                                <button type="button" id="prevBtn" class="btn" style="background: #f3f4f6; color: #374151; display: none;">Previous</button>
+                                <button type="button" id="nextBtn" class="btn btn-primary">Next</button>
+                                <button type="submit" id="submitBtn" class="btn btn-primary" style="display: none;">Create Account</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div style="text-align: center; color: #9ca3af;">
+                <p>&copy; 2024 EduPortal - Made by Rudra Vaghela - 24cs105. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Multi-step form functionality
+        let currentStep = 1;
+        const totalSteps = 4;
+
+        // Form elements
+        const form = document.getElementById('registrationForm');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        const progressFill = document.getElementById('progressFill');
+
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        menuToggle.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+            menuToggle.classList.toggle('active');
+        });
+
+        // Close menu when clicking on a link (mobile)
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                menuToggle.classList.remove('active');
+            });
+        });
+
+        // Form step navigation
+        function showStep(step) {
+            // Hide all steps
+            document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.step').forEach(s => {
+                s.classList.remove('active', 'completed');
+            });
+
+            // Show current step
+            document.getElementById(`step${step}`).classList.add('active');
+            
+            // Update step indicators
+            for (let i = 1; i <= totalSteps; i++) {
+                const stepElement = document.querySelector(`[data-step="${i}"]`);
+                if (i < step) {
+                    stepElement.classList.add('completed');
+                } else if (i === step) {
+                    stepElement.classList.add('active');
+                }
+            }
+
+            // Update progress bar
+            const progress = (step / totalSteps) * 100;
+            progressFill.style.width = `${progress}%`;
+
+            // Update navigation buttons
+            prevBtn.style.display = step === 1 ? 'none' : 'inline-flex';
+            nextBtn.style.display = step === totalSteps ? 'none' : 'inline-flex';
+            submitBtn.style.display = step === totalSteps ? 'inline-flex' : 'none';
+        }
+
+        // Validate current step
+        function validateStep(step) {
+            const stepElement = document.getElementById(`step${step}`);
+            const requiredFields = stepElement.querySelectorAll('[required]');
+            let isValid = true;
+
+            requiredFields.forEach(field => {
+                const errorDiv = field.parentNode.querySelector('.error-message');
+                if (!field.value.trim()) {
+                    errorDiv.textContent = 'This field is required';
+                    field.style.borderColor = '#ef4444';
+                    isValid = false;
+                } else {
+                    errorDiv.textContent = '';
+                    field.style.borderColor = '#e5e7eb';
+                    
+                    // Additional validation for email
+                    if (field.type === 'email' && !isValidEmail(field.value)) {
+                        errorDiv.textContent = 'Please enter a valid email address';
+                        field.style.borderColor = '#ef4444';
+                        isValid = false;
+                    }
+                    
+                    // Additional validation for phone
+                    if (field.type === 'tel' && !isValidPhone(field.value)) {
+                        errorDiv.textContent = 'Please enter a valid phone number';
+                        field.style.borderColor = '#ef4444';
+                        isValid = false;
+                    }
+                }
+            });
+
+            // Special validation for step 4 (terms checkbox)
+            if (step === 4) {
+                const termsCheckbox = document.getElementById('terms');
+                const termsError = termsCheckbox.parentNode.parentNode.querySelector('.error-message');
+                if (!termsCheckbox.checked) {
+                    termsError.textContent = 'You must agree to the terms and conditions';
+                    isValid = false;
+                } else {
+                    termsError.textContent = '';
+                }
+            }
+
+            return isValid;
+        }
+
+        // Email validation
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        // Phone validation
+        function isValidPhone(phone) {
+            const phoneRegex = /^[\+]?[1-9][\d]{0,15}$/;
+            return phoneRegex.test(phone.replace(/[\s\-\(\)]/g, ''));
+        }
+
+        // Next button click
+        nextBtn.addEventListener('click', () => {
+            if (validateStep(currentStep)) {
+                if (currentStep === 3) {
+                    updateReviewContent();
+                }
+                currentStep++;
+                showStep(currentStep);
+            }
+        });
+
+        // Previous button click
+        prevBtn.addEventListener('click', () => {
+            currentStep--;
+            showStep(currentStep);
+        });
+
+        // Interest card selection
+        document.querySelectorAll('.interest-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const checkbox = card.querySelector('input[type="checkbox"]');
+                checkbox.checked = !checkbox.checked;
+                card.classList.toggle('selected', checkbox.checked);
+            });
+        });
+
+        // Update review content
+        function updateReviewContent() {
+            const formData = new FormData(form);
+            const interests = Array.from(form.querySelectorAll('input[name="interests"]:checked'))
+                .map(cb => cb.parentNode.querySelector('h4').textContent);
+
+            const reviewHTML = `
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+                    <div>
+                        <h5 style="color: #1e40af; margin-bottom: 0.5rem;">Personal Information</h5>
+                        <p><strong>Name:</strong> ${formData.get('firstName')} ${formData.get('lastName')}</p>
+                        <p><strong>Email:</strong> ${formData.get('email')}</p>
+                        <p><strong>Phone:</strong> ${formData.get('phone')}</p>
+                        <p><strong>Date of Birth:</strong> ${formData.get('dateOfBirth')}</p>
+                    </div>
+                    <div>
+                        <h5 style="color: #1e40af; margin-bottom: 0.5rem;">Academic Details</h5>
+                        <p><strong>Education:</strong> ${formData.get('education')}</p>
+                        <p><strong>Field of Study:</strong> ${formData.get('field') || 'Not specified'}</p>
+                        <p><strong>Experience:</strong> ${formData.get('experience')}</p>
+                        <p><strong>Current Role:</strong> ${formData.get('currentRole') || 'Not specified'}</p>
+                    </div>
+                    <div style="grid-column: 1 / -1;">
+                        <h5 style="color: #1e40af; margin-bottom: 0.5rem;">Learning Interests</h5>
+                        <p><strong>Selected Areas:</strong> ${interests.length > 0 ? interests.join(', ') : 'None selected'}</p>
+                        <p><strong>Goals:</strong> ${formData.get('goals') || 'Not specified'}</p>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('reviewContent').innerHTML = reviewHTML;
+        }
+
+        // Form submission
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            if (validateStep(currentStep)) {
+                // Show success message
+                const successHTML = `
+                    <div style="text-align: center; padding: 2rem;">
+                        <div style="font-size: 4rem; margin-bottom: 1rem;">🎉</div>
+                        <h2 style="color: #10b981; margin-bottom: 1rem;">Registration Successful!</h2>
+                        <p style="color: #4b5563; margin-bottom: 2rem;">
+                            Welcome to EduPortal! Your account has been created successfully. 
+                            You'll receive a confirmation email shortly with next steps.
+                        </p>
+                        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                            <a href="index.html" class="btn btn-primary">Go to Homepage</a>
+                            <a href="#" class="btn btn-secondary">Browse Courses</a>
+                        </div>
+                    </div>
+                `;
+                
+                document.querySelector('.card').innerHTML = successHTML;
+                document.querySelector('.form-steps').style.display = 'none';
+                document.querySelector('.progress-bar').style.display = 'none';
+            }
+        });
+
+        // Initialize form
+        showStep(1);
+
+        // Real-time validation
+        document.querySelectorAll('input, select, textarea').forEach(field => {
+            field.addEventListener('blur', () => {
+                if (field.hasAttribute('required') && field.value.trim()) {
+                    const errorDiv = field.parentNode.querySelector('.error-message');
+                    errorDiv.textContent = '';
+                    field.style.borderColor = '#10b981';
+                }
+            });
+            
+            field.addEventListener('input', () => {
+                if (field.style.borderColor === 'rgb(239, 68, 68)') {
+                    field.style.borderColor = '#e5e7eb';
+                    const errorDiv = field.parentNode.querySelector('.error-message');
+                    errorDiv.textContent = '';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
